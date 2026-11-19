@@ -44,24 +44,33 @@ for name, page in pages.items():
 
 home = (ROOT/'index.html').read_text()
 structured = home.split('<script type="application/ld+json">')[1].split('</script>')[0]
-assert json.loads(structured)['@type'] == 'SoftwareApplication'
+metadata = json.loads(structured)
+assert metadata['@type'] == 'SoftwareApplication'
+assert metadata['softwareVersion'] == '2026.11.11'
+assert metadata['offers']['price'] == '0'
+assert metadata['operatingSystem'] == 'iOS 27 or later, iPadOS 27 or later'
+assert '500 steps earns 10 minutes' in home and '>10 min</output>' in home
+for page in ('index.html', 'support.html', 'terms.html', 'press.html'):
+    html = (ROOT / page).read_text()
+    assert 'coming soon' not in html and 'US $4.99' not in html, page
+    assert 'Full Access' in html and '2026.11.11' in html, page
 digest = base64.b64encode(hashlib.sha256(structured.encode()).digest()).decode()
 assert 'sha256-'+digest in home
 assert len([1 for tag, _ in pages['index.html'].tags if tag=='summary']) == 8
 resources = {'index.html', 'assets/site.css', 'assets/site.js', 'assets/app-icon-64.webp', 'assets/app-icon-128.webp'}
-resources.update('assets/'+name+'-native-800.webp' for name in ('dashboard','activity','stats'))
-resources.add('assets/feedfare-demo-poster.webp')
+resources.update('assets/'+name+'-build54-800.webp' for name in ('welcome','activity','stats'))
+resources.add('assets/build54-tour-poster.webp')
 size = sum((ROOT/p).stat().st_size for p in resources)
 assert size < 250_000, ('homepage budget', size)
 print('PASS structured data, CSP hash, FAQ controls, homepage max-resolution resource budget:', size, 'bytes')
 video = [attrs for tag, attrs in pages['index.html'].tags if tag == 'video']
 assert len(video) == 1
 assert video[0].get('preload') == 'none' and 'autoplay' not in video[0] and 'src' not in video[0]
-assert video[0].get('data-demo-source') == 'assets/feedfare-demo-56s.mp4'
+assert video[0].get('data-demo-source') == 'assets/build54-tour.mp4'
 assert 'media-src \'self\'' in home
-assert 'simulated steps and protection' in home and 'iOS Screen Time enforcement' in home
-assert 'WEBVTT' == (ROOT/'assets/feedfare-demo-56s.vtt').read_text().splitlines()[0]
-assert (ROOT/'assets/feedfare-demo-56s.mp4').stat().st_size < 1_000_000
+assert 'Simulator screens' in home and 'example data' in home and 'Screen Time enforcement' in home
+assert 'WEBVTT' == (ROOT/'assets/build54-tour.vtt').read_text().splitlines()[0]
+assert (ROOT/'assets/build54-tour.mp4').stat().st_size < 1_000_000
 print('PASS on-demand local video, captions, media policy, and visible simulator disclosures')
 
 def luminance(color):

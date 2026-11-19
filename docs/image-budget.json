@@ -1,39 +1,39 @@
 [
   {
-    "path": "assets/dashboard-native-480.webp",
-    "bytes": 29854,
+    "path": "assets/welcome-build54-480.webp",
+    "bytes": 20304,
     "width": 480,
-    "height": 1044
+    "height": 1043
   },
   {
-    "path": "assets/dashboard-native-800.webp",
-    "bytes": 53988,
+    "path": "assets/welcome-build54-800.webp",
+    "bytes": 35664,
     "width": 800,
-    "height": 1739
+    "height": 1738
   },
   {
-    "path": "assets/activity-native-480.webp",
-    "bytes": 29928,
+    "path": "assets/activity-build54-480.webp",
+    "bytes": 27174,
     "width": 480,
-    "height": 1044
+    "height": 1043
   },
   {
-    "path": "assets/activity-native-800.webp",
-    "bytes": 53622,
+    "path": "assets/activity-build54-800.webp",
+    "bytes": 49600,
     "width": 800,
-    "height": 1739
+    "height": 1738
   },
   {
-    "path": "assets/stats-native-480.webp",
-    "bytes": 24306,
+    "path": "assets/stats-build54-480.webp",
+    "bytes": 27790,
     "width": 480,
-    "height": 1044
+    "height": 1043
   },
   {
-    "path": "assets/stats-native-800.webp",
-    "bytes": 43190,
+    "path": "assets/stats-build54-800.webp",
+    "bytes": 50758,
     "width": 800,
-    "height": 1739
+    "height": 1738
   },
   {
     "path": "assets/app-icon-64.webp",

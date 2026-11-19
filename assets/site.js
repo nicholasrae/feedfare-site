@@ -7,7 +7,7 @@
   const update = () => {
     const amount = Number(steps.value);
     if (!Number.isFinite(amount) || amount < 0) return;
-    minutes.textContent = `${format.format(Math.floor(amount / 100) * 5)} min`;
+    minutes.textContent = `${format.format(Math.floor(amount / 250) * 5)} min`;
   };
   steps.addEventListener('change', update);
   update();
@@ -32,7 +32,7 @@
     video.focus({ preventScroll: true });
     video.addEventListener('error', () => {
       status.hidden = false;
-      status.textContent = 'The video could not load. You can watch the same captioned demo using the YouTube link below.';
+      status.textContent = 'The video could not load. Use the video file link below to open the tour.';
     }, { once: true });
     video.play().catch(() => {
       if (!video.error) {

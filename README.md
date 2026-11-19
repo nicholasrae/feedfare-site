@@ -15,6 +15,14 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 The generated HTML is committed so deployment has no package manager or build-service dependency. Content, navigation, and native FAQ disclosures work without JavaScript; the calculator has a static fallback. Header/footer links use the canonical public site, including in copies of the legal pages.
 
+## Version 2026.11.11 (build 54)
+
+The website describes the free download, three included timed sessions and optional one-time Full Access purchase. New installations use 250 steps per 5 minutes. The app requires iOS or iPadOS 27. Site download links use the default product listing with their original campaign attribution.
+
+Current Welcome, Activity and Stats images use the build 54 iPhone 6.9-inch App Review gallery (simulator example data). The checked-in 480px and 800px WebPs are listed in `docs/image-budget.json`. The 21-second captioned tour uses these same three screens. To rebuild it on macOS with Pillow and FFmpeg, run `python3 scripts/build_tour.py`. The older videos linked in the press kit are labeled as October 2026 archives.
+
+The dated production notes below document earlier releases.
+
 ## Images and visual identity
 
 The site uses FeedFare build 29's approved blue footprint Liquid Glass icon, light native surfaces, blue controls, system typography, and restrained translucency. Three real native simulator screenshots use example data and are explicitly labeled as simulator screens. They show native FeedFare 2026.9.28. Source captures are `dashboard-light.png`, `activity-light.png`, and `stats-light.png` from the native app's `docs/native-verification` folder. Do not replace them with customer Health data.
