@@ -1,0 +1,11 @@
+# FeedFare
+
+> FeedFare lets you earn screen time by walking and use those minutes for a timed session with an app you choose.
+
+FeedFare is available for iPhone and iPad on iOS or iPadOS 27 or later. Nick Rae, based in California, develops FeedFare.
+
+## Official links
+
+- [App Store](https://apps.apple.com/app/feedfare/id6758923557)
+- [Support](https://feedfare.app/support.html)
+- [Privacy policy](https://feedfare.app/privacy-policy.html)
